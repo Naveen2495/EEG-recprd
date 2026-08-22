@@ -53,10 +53,7 @@ const contributors: Contributor[] = [
 ];
 
 export default function Contributors({ darkMode }: ContributorsProps) {
-  const iconBtnClasses = `p-1 rounded-full transition-all duration-300 ${darkMode ? 'text-zinc-200 hover:bg-zinc-700' : 'text-stone-700 hover:bg-zinc-200'
-    } shadow-sm hover:shadow-md`;
-  const primaryAccent = darkMode ? "text-amber-300" : "text-amber-600";
-  const textPrimary = darkMode ? "text-stone-300" : "text-stone-800";
+  const iconBtnClasses = `p-1.5 rounded-full transition-all duration-300 text-slate-300 hover:text-cyan-400 hover:bg-cyan-500/10`;
 
   return (
     <Dialog>
@@ -74,32 +71,32 @@ export default function Contributors({ darkMode }: ContributorsProps) {
             </DialogTrigger>
           </TooltipTrigger>
           <TooltipContent>
-            <p className={`${!darkMode ? "bg-[#252529]" : "bg-[#FFFFFF] text-black"}`}>Contributors</p>
+            <p className="bg-slate-800 text-slate-200">Contributors</p>
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>
 
-      <DialogContent className={`max-w-[90vw] sm:max-w-[650px] ${darkMode ? "bg-[#252529]" : "bg-[#FFFFFF]"}`} style={{ padding: "10px" }}>
+      <DialogContent className="max-w-[90vw] sm:max-w-[650px] bg-[#0B0F19] border border-cyan-500/20" style={{ padding: "10px", boxShadow: '0 0 40px rgba(0,240,255,0.1)' }}>
         <DialogTitle className="text-2xl font-semibold">
           <div className="flex items-center space-x-4 gap-2">
             <h1 className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl font-light tracking-tight">
-              <span className={`font-bold ${textPrimary}`}>Cort</span>
-              <span className={`${primaryAccent} font-bold`}>EX</span>
+              <span className="font-bold text-slate-100">Cort</span>
+              <span className="text-cyan-400 font-bold" style={{ textShadow: '0 0 10px rgba(0,240,255,0.5)' }}>EX</span>
             </h1>
-            <Badge  className={`text-xs ${darkMode ? 'text-[#252529] bg-[#94A3B8]' : 'text-[#FFFFFF] bg-[#64748B]'}`} style={{padding:"2px"}}>
+            <Badge className="text-xs text-cyan-400 bg-cyan-500/10 border border-cyan-500/20" style={{ padding: "2px" }}>
               v{packageJson.version}
             </Badge>
           </div>
         </DialogTitle>
 
-        <Card className="border-none shadow-none">
+        <Card className="border-none shadow-none bg-transparent">
           <CardHeader className="p-0 mb-4">
             <div className="flex flex-col items-center w-full">
-              <p className={`text-2xl font-semibold ${!darkMode ? "text-[#252529]" : "text-[#FFFFFF]"}`}>Contributors</p>
-              <div className={`flex items-center text-sm gap-2 mb-2 ${!darkMode ? "text-[#252529]" : "text-[#FFFFFF]"}`}>
+              <p className="text-2xl font-semibold neon-cyan">Contributors</p>
+              <div className="flex items-center text-sm gap-2 mb-2 text-slate-400">
                 Listed alphabetically
               </div>
-              <div className={`w-full h-[1px] ${!darkMode ? "bg-stone-200" : "bg-zinc-700"} my-2`} style={{ margin: "10px" }} />
+              <div className="w-full h-px bg-cyan-500/15 my-2" style={{ margin: "10px" }} />
             </div>
           </CardHeader>
 
@@ -109,7 +106,6 @@ export default function Contributors({ darkMode }: ContributorsProps) {
                 <ContributorCard
                   key={contributor.github}
                   contributor={contributor}
-                  darkMode={darkMode}
                 />
               ))}
             </div>
@@ -120,7 +116,7 @@ export default function Contributors({ darkMode }: ContributorsProps) {
   );
 }
 
-function ContributorCard({ contributor, darkMode }: { contributor: Contributor, darkMode: boolean }) {
+function ContributorCard({ contributor }: { contributor: Contributor }) {
   return (
     <Link
       href={`https://github.com/${contributor.github}`}
@@ -131,30 +127,28 @@ function ContributorCard({ contributor, darkMode }: { contributor: Contributor, 
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger asChild>
-            <div className="flex flex-col items-center space-y-3 p-3 rounded-lg transition-all duration-200 hover:bg-accent">
-              <Avatar className="h-16 w-16 border-2 border-transparent group-hover:border-primary">
+            <div className="flex flex-col items-center space-y-3 p-3 rounded-xl transition-all duration-200 hover:bg-cyan-500/10 border border-transparent hover:border-cyan-500/20">
+              <Avatar className="h-16 w-16 border-2 border-transparent group-hover:border-cyan-400/50 transition-all">
                 <AvatarImage
                   src={`${contributor.avatar}?size=128`}
                   alt={contributor.name}
                   className="object-cover"
                 />
-                <AvatarFallback className="bg-primary text-primary-foreground">
+                <AvatarFallback className="bg-cyan-500/20 text-cyan-300">
                   {contributor.name.split(' ').map(n => n[0]).join('')}
                 </AvatarFallback>
               </Avatar>
 
-              <div className={`text-center ${!darkMode ? "text-[#252529]" : "text-[#FFFFFF]"}`}>
-                <p className="font-medium group-hover:text-primary transition-colors">
+              <div className="text-center">
+                <p className="font-medium text-slate-200 group-hover:text-cyan-400 transition-colors">
                   {contributor.name}
                 </p>
-
-                <p className="text-xs mt-1 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">
+                <p className="text-xs mt-1 text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity">
                   @{contributor.github}
                 </p>
               </div>
             </div>
           </TooltipTrigger>
-
         </Tooltip>
       </TooltipProvider>
     </Link>

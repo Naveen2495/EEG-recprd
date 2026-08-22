@@ -28,7 +28,7 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased h-full min-h-screen bg-gray-50 dark:bg-gray-900 overflow-x-hidden`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased h-full min-h-screen bg-[#0B0F19] overflow-x-hidden`}
       >
         <div className="min-h-screen w-full max-w-full">
           {children}

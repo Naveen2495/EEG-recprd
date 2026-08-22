@@ -65,7 +65,7 @@ type Props = {
       // Vertical lines
       for (let j = 1; j < numGridLines; j++) {
         const gridLineX = document.createElement("div")
-        gridLineX.className = "absolute bg-[rgb(128,128,128)]"
+        gridLineX.className = "absolute bg-[rgb(0,240,255)]"
         gridLineX.style.width = "1px"
         gridLineX.style.height = "100%"
         gridLineX.style.left = `${((j / numGridLines) * 100).toFixed(3)}%`
@@ -78,7 +78,7 @@ type Props = {
       // Horizontal lines
       for (let j = 1; j < gridnumber; j++) {
         const gridLineY = document.createElement("div")
-        gridLineY.className = "absolute bg-[rgb(128,128,128)]"
+        gridLineY.className = "absolute bg-[rgb(0,240,255)]"
         gridLineY.style.height = "1px"
         gridLineY.style.width = "100%"
         gridLineY.style.top = `${((j / gridnumber) * 100).toFixed(3)}%`

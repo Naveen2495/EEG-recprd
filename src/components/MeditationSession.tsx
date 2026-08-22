@@ -113,8 +113,7 @@ export const MeditationSession = ({
     const [timeLeft, setTimeLeft] = useState(0);
     const sessionStartTime = useRef<number | null>(null);
     const selectedGoalRef = useRef<string>('meditation');
-    const buttonbg = darkMode ? "bg-amber-300" : "bg-amber-600";
-    const durationbtnBg = darkMode ? "bg-zinc-700/50" : "bg-stone-100/80";
+    const buttonbg = "neon-btn";
 
     // Add this ref at the top with other refs
     const sessionSavedRef = useRef<boolean>(false);
@@ -322,8 +321,8 @@ export const MeditationSession = ({
 
     const progressPercentage = isMeditating ? ((duration * 60 - timeLeft) / (duration * 60)) * 100 : 0;
 
-    const textPrimary = darkMode ? "text-stone-100" : "text-stone-800";
-    const accent = darkMode ? "text-blue-400" : "text-blue-600";
+    const textPrimary = "text-slate-100";
+    const accent = "text-cyan-400";
 
     const downloadSessionResults = (format: 'json' | 'csv' | 'pdf') => {
         if (!sessionResults) return;
@@ -642,16 +641,7 @@ export const MeditationSession = ({
                             <button
                                 disabled={!connected}
                                 onClick={startMeditation}
-                                className={`min-w-[120px] max-w-[160px] w-auto px-10 py-2 sm:px-5 sm:py-2.5 md:px-6 md:py-3 text-xs sm:text-sm md:text-base
-        rounded-md font-semibold transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap transform  cursor-pointer
-        ${darkMode
-                                        ? "bg-amber-300 text-zinc-800/90"
-                                        : "bg-amber-600 text-white/90"
-                                    }
-        ${buttonbg}
-        ${!connected ? 'bg-[#E4967E] opacity-50 text-white cursor-not-allowed' : ''}
-    `}
-                                style={{ padding: "0.3rem" }}
+                                className="neon-btn min-w-[120px] max-w-[160px] w-auto px-6 py-2.5 text-xs sm:text-sm rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
                             >
                                 <span className="relative z-10 truncate font-bold">Begin Session</span>
                             </button>
@@ -675,8 +665,7 @@ export const MeditationSession = ({
 
                                         {/* Trend Analysis */}
                                         {trends && (
-                                            <div className="bg-opacity-50 rounded-lg p-3 space-y-2"
-                                                style={{ backgroundColor: darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)' }}>
+                                            <div className="rounded-lg p-3 space-y-2 bg-white/5 border border-cyan-500/10">
                                                 <div className={`text-xs font-semibold ${textPrimary}`}>Recent Progress Trends:</div>
                                                 <div className="grid grid-cols-2 gap-2 text-xs">
                                                     {(() => {
@@ -743,24 +732,16 @@ export const MeditationSession = ({
                         <div className="flex flex-col sm:flex-row justify-center items-center space-y-2 sm:space-y-0 sm:space-x-3 gap-2 sm:gap-3" style={{ paddingBottom: '0.75rem', padding: '0.75rem' }}>
                             <button
                                 onClick={() => setShowResults(true)}
-                                className={`min-w-[120px] max-w-[180px] w-auto px-10 py-2 sm:px-5 sm:py-2.5 md:px-6 md:py-3 text-xs sm:text-sm md:text-base
-        rounded-md transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap transform hover:scale-105
-        ${darkMode ? "bg-amber-300 text-zinc-800/90" : "bg-amber-600 text-white/90"} cursor-pointer
-        ${buttonbg}`}
-                                style={{ padding: "0.3rem" }}
+                                className="neon-btn min-w-[120px] max-w-[180px] w-auto px-6 py-2.5 text-xs sm:text-sm rounded-lg font-medium transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
                             >
-                                <span className="relative z-10 truncate font-medium">View Results</span>
+                                <span className="relative z-10 truncate">View Results</span>
                             </button>
 
                             <button
                                 onClick={() => downloadSessionResults('pdf')}
-                                className={`min-w-[130px] max-w-[180px] w-auto px-10 py-2 sm:px-5 sm:py-2.5 md:px-6 md:py-3 text-xs sm:text-sm md:text-base
-        rounded-md transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap transform hover:scale-105
-        ${darkMode ? "bg-amber-300 text-zinc-800/90" : "bg-amber-600 text-white/90"} cursor-pointer
-        ${buttonbg}`}
-                                style={{ padding: "0.3rem" }}
+                                className="neon-btn min-w-[130px] max-w-[180px] w-auto px-6 py-2.5 text-xs sm:text-sm rounded-lg font-medium transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
                             >
-                                <span className="relative z-10 truncate font-medium">Download PDF</span>
+                                <span className="relative z-10 truncate">Download PDF</span>
                             </button>
                         </div>
                     </div>
@@ -775,8 +756,8 @@ export const MeditationSession = ({
                         {/* Responsive Timer Display */}
                         <div className="absolute inset-0 flex items-center justify-center p-4">
                             <div
-                                className="text-center"
-                                style={{ color: darkMode ? "#fcd34d" : "#d97706" }}
+                                className="text-center text-cyan-400"
+                                style={{ textShadow: '0 0 12px rgba(0,240,255,0.4)' }}
                             >
                                 <div className="text-lg sm:text-lg md:text-lg lg:text-2xl font-bold font-mono leading-tight">
                                     {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}
@@ -804,7 +785,7 @@ export const MeditationSession = ({
                                     cx="50"
                                     cy="50"
                                     r="38"
-                                    stroke={darkMode ? "#fcd34d" : "#d97706"}
+                                    stroke="#00F0FF"
                                     strokeWidth={
                                         window.innerWidth < 400 ? "2"
                                             : window.innerWidth < 800 ? "3"
@@ -816,6 +797,7 @@ export const MeditationSession = ({
                                     strokeDashoffset={Math.PI * 2 * 38 * (1 - progressPercentage / 100)}
                                     className="transition-all duration-1000 ease-linear"
                                     strokeLinecap="round"
+                                    style={{ filter: 'drop-shadow(0 0 4px rgba(0,240,255,0.6))' }}
                                 />
                             </svg>
                         )}
@@ -828,8 +810,8 @@ export const MeditationSession = ({
                         className={`min-w-[120px] max-w-[160px] w-auto px-4 py-2 sm:px-5 sm:py-2.5 md:px-6 md:py-3 text-xs sm:text-sm md:text-base 
                         rounded-xl transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap shadow-sm transform 
                         ${timeLeft > 0
-                                ? 'bg-gray-200 text-gray-900 cursor-not-allowed opacity-90'
-                                : `${buttonbg} text-black cursor-pointer hover:scale-105`
+                                ? 'bg-white/5 text-slate-500 cursor-not-allowed opacity-60 border border-slate-600/30'
+                                : 'neon-btn cursor-pointer hover:scale-105'
                             }`}
                         style={{ marginBottom: '0.75rem' }}
                     >
@@ -843,7 +825,7 @@ export const MeditationSession = ({
                     </button>
 
                     {/* Modified status message */}
-                    <div className={`text-xs text-center mt-2 ${darkMode ? "text-zinc-400" : "text-zinc-600"}`}>
+                    <div className="text-xs text-center mt-2 text-slate-500">
                         {timeLeft > 0 ? "No early stopping allowed" : "Session completed!"}
                     </div>
                 </div>

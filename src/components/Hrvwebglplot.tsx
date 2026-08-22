@@ -96,7 +96,7 @@ const HRVPlotCanvas = forwardRef<HRVPlotCanvasHandle, Props>(
                 if (originalPositionIndex >= numGridLines) continue;
 
                 const gridLineX = document.createElement("div");
-                gridLineX.className = "absolute bg-[rgb(128,128,128)]";
+                gridLineX.className = "absolute bg-[rgb(167,139,250)]";
                 gridLineX.style.width = "1px";
                 gridLineX.style.height = "100%";
                 gridLineX.style.left = `${((originalPositionIndex / numGridLines) * 100).toFixed(3)}%`;
@@ -129,7 +129,7 @@ const HRVPlotCanvas = forwardRef<HRVPlotCanvasHandle, Props>(
                 if (originalPositionIndex >= horizontalline) continue;
 
                 const gridLineY = document.createElement("div");
-                gridLineY.className = "absolute bg-[rgb(128,128,128)]";
+                gridLineY.className = "absolute bg-[rgb(167,139,250)]";
                 gridLineY.style.height = "1px";
                 gridLineY.style.width = "100%";
                 gridLineY.style.top = `${((originalPositionIndex / horizontalline) * 100).toFixed(3)}%`;
@@ -147,7 +147,7 @@ const HRVPlotCanvas = forwardRef<HRVPlotCanvasHandle, Props>(
                         label.style.left = "4px";
                         label.style.top = `${((originalPositionIndex / horizontalline) * 100).toFixed(3)}%`;
                         label.style.transform = "translateY(-50%)";
-                        label.style.color = darkMode ? "rgba(255,255,255,0.7)" : "rgba(0,0,0,0.7)";
+                        label.style.color = "rgba(0,240,255,0.6)";
                         label.textContent = labelValue.toString();
                         canvasWrapper.appendChild(label);
                     }

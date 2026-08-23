@@ -9,6 +9,7 @@ interface SidebarProps {
   activeView: ViewKey;
   onViewChange: (v: ViewKey) => void;
   connected: boolean;
+  themeBg: string;
 }
 
 const navItems: { key: ViewKey; label: string; icon: React.ElementType; color: string }[] = [
@@ -18,9 +19,9 @@ const navItems: { key: ViewKey; label: string; icon: React.ElementType; color: s
   { key: "sessions", label: "Sessions", icon: Heart, color: "text-pink-400" },
 ];
 
-export default function Sidebar({ activeView, onViewChange, connected }: SidebarProps) {
+export default function Sidebar({ activeView, onViewChange, connected, themeBg }: SidebarProps) {
   return (
-    <aside className="w-16 sm:w-20 md:w-24 lg:w-56 flex-shrink-0 h-full bg-[#0B0F19]/90 backdrop-blur-xl border-r border-cyan-500/15 flex flex-col z-20">
+    <aside className="w-16 sm:w-20 md:w-24 lg:w-56 flex-shrink-0 h-full backdrop-blur-xl border-r border-cyan-500/15 flex flex-col z-20" style={{ background: `${themeBg}E6` }}>
       <div className="h-12 sm:h-13 md:h-14 flex items-center justify-center border-b border-cyan-500/10 flex-shrink-0">
         <div className="flex items-center gap-2">
           <Activity className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400" strokeWidth={1.5} style={{ filter: "drop-shadow(0 0 6px rgba(0,240,255,0.6))" }} />

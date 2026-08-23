@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
-import Dataplotting from '@/components/Dataplotting';
+import App from '@/components/AppShell';
 
 export default function HomePage() {
-  return <Dataplotting />;
+  return <App />;
 }
